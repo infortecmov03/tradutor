@@ -1,0 +1,2644 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LinguaTrans Pro - Tradutor profissional com suporte para múltiplos idiomas incluindo Changana">
+    <meta name="keywords" content="tradutor, tradução, idiomas, changana, português">
+    <title>LinguaTrans Pro - Tradutor Profissional</title>
+
+    <!--Estilos-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="estilos.css">
+
+    <!--Scripts-->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/tesseract.js@4.1.1/dist/tesseract.min.js"></script>
+    
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-language"></i>
+                </div>
+                <div class="logo-text">LinguaTrans Pro</div>
+            </div>
+
+            <!-- Menu Hamburger -->
+            <button class="hamburger-menu" id="hamburgerMenu" aria-label="Abrir menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="user-actions">
+                <div class="accessibility-controls">
+                    <div class="font-size-controls">
+                        <button class="font-size-btn" id="fontDecrease" aria-label="Diminuir tamanho da fonte" title="Texto menor">
+                            A-
+                        </button>
+                        <button class="font-size-btn" id="fontReset" aria-label="Tamanho normal da fonte" title="Texto normal">
+                            A
+                        </button>
+                        <button class="font-size-btn" id="fontIncrease" aria-label="Aumentar tamanho da fonte" title="Texto maior">
+                            A+
+                        </button>
+                    </div>
+                </div>
+
+                <button class="btn btn-secondary" id="userProfileBtn">
+                    <i class="fas fa-user"></i> <span id="userName">Entrar</span>
+                </button>
+                <button class="btn btn-secondary" id="exportData">
+                    <i class="fas fa-download"></i> Exportar
+                </button>
+                <button class="btn btn-secondary" id="importData">
+                    <i class="fas fa-upload"></i> Importar
+                </button>
+                <button class="btn btn-primary" id="premiumBtn">
+                    <i class="fas fa-crown"></i> Premium
+                </button>
+            </div>
+
+            <!-- Menu Mobile -->
+            <div class="mobile-menu" id="mobileMenu">
+                <nav class="mobile-nav">
+                    <a href="#analytics" class="mobile-nav-item" data-section="analytics">
+                        <i class="fas fa-chart-bar"></i> Analytics
+                    </a>
+                    <a href="#history" class="mobile-nav-item" data-section="history">
+                        <i class="fas fa-history"></i> Histórico
+                    </a>
+                    <a href="#favorites" class="mobile-nav-item" data-section="favorites">
+                        <i class="fas fa-star"></i> Favoritos
+                    </a>
+                    <a href="#learning" class="mobile-nav-item" data-section="learning">
+                        <i class="fas fa-graduation-cap"></i> Aprender
+                    </a>
+                    <a href="#community" class="mobile-nav-item" data-section="community">
+                        <i class="fas fa-users"></i> Comunidade
+                    </a>
+                    <a href="#settings" class="mobile-nav-item" data-section="settings">
+                        <i class="fas fa-cog"></i> Configurações
+                    </a>
+                </nav>
+                
+                <div class="mobile-user-actions">
+                    <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" id="mobileLoginBtn">
+                        <i class="fas fa-user"></i> Entrar
+                    </button>
+                    <button class="btn btn-secondary" style="width: 100%; margin-bottom: 10px;" id="mobileDocumentBtn">
+                        <i class="fas fa-file-alt"></i> Traduzir Documento
+                    </button>
+                    <button class="btn btn-secondary" style="width: 100%;" id="mobilePremiumBtn">
+                        <i class="fas fa-crown"></i> Assinar Premium
+                    </button>
+                </div>
+                
+                <div class="mobile-settings">
+                    <div class="accessibility-controls" style="justify-content: center; margin: 15px 0;">
+                        <div class="font-size-controls">
+                            <button class="font-size-btn" id="mobileFontDecrease" aria-label="Diminuir tamanho da fonte">
+                                A-
+                            </button>
+                            <button class="font-size-btn" id="mobileFontReset" aria-label="Tamanho normal da fonte">
+                                A
+                            </button>
+                            <button class="font-size-btn" id="mobileFontIncrease" aria-label="Aumentar tamanho da fonte">
+                                A+
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="theme-selector">
+                        <div class="theme-option active" data-theme="dark">
+                            <i class="fas fa-moon"></i> Escuro
+                        </div>
+                        <div class="theme-option" data-theme="light">
+                            <i class="fas fa-sun"></i> Claro
+                        </div>
+                        <div class="theme-option" data-theme="high-contrast">
+                            <i class="fas fa-adjust"></i> Alto Contraste
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        
+        <main class="translator-card">
+            <div class="card-header">
+                <div class="card-title">Tradutor Profissional</div>
+                <div class="text-actions">
+                     <button class="action-btn" id="documentTranslate" title="Traduzir documento">
+                        <i class="fas fa-file-alt"></i> Documento
+                    </button>
+                    <button class="action-btn" id="clearAll" aria-label="Limpar todos os campos" title="Limpar tudo">
+                        <i class="fas fa-broom"></i> Limpar Tudo
+                    </button>
+                </div>
+            </div>
+            
+            <div class="language-controls">
+                <div class="language-selector" id="sourceLanguage">
+                    <div class="language-flag">🇵🇹</div>
+                    <div class="language-name">Português</div>
+                    <div class="language-dropdown" id="sourceLanguageDropdown">
+                        <!-- Language options will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+               <button class="swap-btn" id="swapLanguages" aria-label="Trocar idiomas" title="Trocar idiomas de origem e destino">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span class="sr-only">Trocar idiomas</span>
+                </button>
+                
+                <div class="language-selector" id="targetLanguage">
+                    <div class="language-flag">🇲🇿</div>
+                    <div class="language-name">Changana</div>
+                    <div class="language-dropdown" id="targetLanguageDropdown">
+                        <!-- Language options will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="translation-area">
+                <div class="text-container">
+                    <div class="text-header">
+                        <div class="text-label">Texto de origem</div>
+
+                        <div class="text-actions">
+                           <!-- BOTÃO DE ANÁLISE GRAMATICAL - ADICIONADO AQUI -->
+                           <button class="action-btn" id="analyzeGrammar" aria-label="Analisar gramática" title="Analisar gramática">
+                                <i class="fas fa-spell-check"></i>
+                                <span class="sr-only">Analisar Gramática</span>
+                            </button>
+
+                            <button class="action-btn" id="micInput" aria-label="Ativar entrada por voz" title="Falar para digitar">
+                                <i class="fas fa-microphone"></i>
+                                <span class="sr-only">Entrada por voz</span>
+                            </button>
+                            <button class="action-btn" id="pasteText" aria-label="Colar texto da área de transferência" title="Colar texto">
+                                <i class="fas fa-paste"></i>
+                                <span class="sr-only">Colar texto</span>
+                            </button>
+                            <button class="action-btn" id="clearInput" aria-label="Limpar campo de entrada" title="Limpar texto">
+                                <i class="fas fa-times"></i>
+                                <span class="sr-only">Limpar</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!--area de escrevr traducao-->
+                    <div class="text-box">
+                        <textarea id="inputText" placeholder="Digite o texto para traduzir..."></textarea>
+                        <div class="char-count" id="inputCharCount">0/5000</div>
+                    </div>
+                </div>
+                
+                <div class="text-container">
+                    <div class="text-header">
+                        <div class="text-label">Tradução</div>
+                        <div class="text-actions">
+                            <button class="action-btn" id="speakOutput" aria-label="Ouvir tradução" title="Reproduzir em voz alta">
+                                <i class="fas fa-volume-up"></i>
+                                <span class="sr-only">Ouvir</span>
+                            </button>
+                            <button class="action-btn" id="copyOutput" aria-label="Copiar tradução" title="Copiar texto traduzido">
+                                <i class="fas fa-copy"></i>
+                                <span class="sr-only">Copiar</span>
+                            </button>
+                            <button class="action-btn" id="saveTranslation" aria-label="Salvar nos favoritos" title="Adicionar aos favoritos">
+                                <i class="fas fa-star"></i>
+                                <span class="sr-only">Favoritar</span>
+                            </button>
+                            <button class="action-btn" id="suggestCorrection" aria-label="Sugerir correção" title="Sugerir melhoria na tradução">
+                                <i class="fas fa-edit"></i>
+                                <span class="sr-only">Sugerir correção</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!--A tradução aparecerá aqui-->
+                    <div class="text-box">
+                        <textarea id="outputText" readonly placeholder="A tradução aparecerá aqui..."></textarea>
+                        <div class="char-count" id="outputCharCount">0/5000</div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="translate-btn" id="translateButton">
+                <i class="fas fa-language"></i> Traduzir
+            </button>
+
+            <!-- ===== SISTEMA DE GRAMÁTICA E DICIONÁRIO ===== -->
+            <div class="grammar-panel" id="grammarPanel" style="display: none;">
+                <div class="card-header">
+                    <div class="card-title">
+                         <i class="fas fa-spell-check"></i> Análise Gramatical Avançada
+                    </div>
+                </div>    
+            </div>
+    
+            <div class="grammar-tabs">
+                <button class="grammar-tab active" data-tab="portuguese">Português</button>
+                <button class="grammar-tab" data-tab="changana">Changana</button>
+                <button class="grammar-tab" data-tab="comparative">Comparativo</button>
+            </div>
+    
+            <div class="grammar-content active" id="portugueseGrammar">
+                <div class="analysis-result" id="portugueseAnalysis">
+                    <div class="grammar-rule">
+                        <div class="rule-title">Análise Sintática</div>
+                        <div class="rule-desc">Aguardando texto para análise...</div>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="grammar-content" id="changanaGrammar">
+                <div class="analysis-result" id="changanaAnalysis">
+                    <div class="grammar-rule">
+                        <div class="rule-title">Estrutura Gramatical do Changana</div>
+                        <div class="rule-desc">Aguardando tradução para análise...</div>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="grammar-content" id="comparativeGrammar">
+                <div class="analysis-result" id="comparativeAnalysis">
+                    <div class="grammar-rule">
+                        <div class="rule-title">Análise Comparativa</div>
+                        <div class="rule-desc">Compare as estruturas gramaticais entre português e changana</div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <!-- Dicionário Integrado -->
+            <div class="dictionary-card" id="dictionaryCard" style="display: none;">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-book"></i> Dicionário Integrado
+                    </div>
+                </div>
+    
+                <div class="dictionary-search">
+                    <input type="text" class="search-input" id="dictionarySearch" placeholder="Buscar palavra em português ou changana...">
+                    <button class="search-btn" id="searchButton">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+    
+                <div class="dictionary-results" id="dictionaryResults">
+                    <div class="word-entry">
+                        <div class="word-header">
+                            <div>
+                                <div class="word-title">Bem-vindo ao Dicionário</div>
+                                <div class="word-phonetic">Digite uma palavra para começar</div>
+                            </div>
+                        </div>
+                        <div class="word-definition">
+                            Pesquise por palavras em português ou changana para ver definições, exemplos e informações gramaticais.
+                        </div>
+                    </div>
+                </div>
+            </div>
+                    
+            
+            </div>
+           
+        </main>
+        
+        <aside class="sidebar">
+            <div class="analytics-card">
+                <div class="card-title-small">
+                    <i class="fas fa-chart-bar"></i> Estatísticas
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalTranslations">0</div>
+                        <div class="stat-label">Traduções</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="charsTranslated">0</div>
+                        <div class="stat-label">Caracteres</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="favoriteCount">0</div>
+                        <div class="stat-label">Favoritos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="sessionTime">0m</div>
+                        <div class="stat-label">Tempo</div>
+                    </div>
+                </div>
+                <div class="usage-chart">
+                    <canvas id="usageChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="history-card">
+                <div class="card-title-small">
+                    <i class="fas fa-history"></i> Histórico
+                </div>
+                <div class="history-list" id="historyList">
+                    <!-- Histórico será preenchido via JavaScript -->
+                </div>
+            </div>
+            
+            <div class="favorites-card">
+                <div class="card-title-small">
+                    <i class="fas fa-star"></i> Favoritos
+                </div>
+                <div class="favorites-list" id="favoritesList">
+                    <!-- Favoritos serão preenchidos via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Nova Seção de Aprendizado -->
+            <div class="learning-card">
+                <div class="card-title-small">
+                    <i class="fas fa-graduation-cap"></i> Aprender Idiomas
+                </div>
+                <div id="learningContent">
+                    <button class="btn btn-secondary" style="width: 100%; margin-bottom: 10px;" id="startFlashcards">
+                        <i class="fas fa-layer-group"></i> Flashcards
+                    </button>
+                    <button class="btn btn-secondary" style="width: 100%;" id="startQuiz">
+                        <i class="fas fa-question-circle"></i> Quiz
+                    </button>
+                </div>
+            </div>
+
+            <div class="community-card">
+                <div class="card-title-small">
+                    <i class="fas fa-users"></i> Comunidade
+                </div>
+                <div class="community-list" id="communityList">
+                    <!-- Contribuições da comunidade serão preenchidas via JavaScript -->
+                </div>
+                <button class="btn btn-secondary" style="width: 100%; margin-top: 10px;" id="contributeBtn">
+                    <i class="fas fa-plus"></i> Contribuir
+                </button>
+            </div>
+            <!-- Cartão de Regras Gramaticais -->
+            <div class="grammar-rules-card">
+                <div class="card-title-small">
+                    <i class="fas fa-graduation-cap"></i> Regras Gramaticais
+                </div>
+                <div class="rules-list" id="grammarRulesList">
+                    <!-- Regras serão preenchidas via JavaScript -->
+                </div>
+            </div>
+            
+            <div class="settings-card">
+                <div class="card-title-small">
+                    <i class="fas fa-cog"></i> Configurações
+                </div>
+                <div class="settings-option">
+                    <span class="settings-label">Síntese de Voz</span>
+                    <label class="toggle" for="voiceEnabled">
+                        <input type="checkbox" id="voiceEnabled">
+                        <span class="slider"></span>
+                        <span class="sr-only">Ativar síntese de voz</span>
+                    </label>
+                </div>
+                <div class="settings-option">
+                    <span class="settings-label">Tradução Automática</span>
+                    <label class="toggle" for="autoTranslate">
+                        <input type="checkbox" id="autoTranslate">
+                        <span class="slider"></span>
+                        <span class="sr-only">Ativar tradução automática</span>
+                    </label>
+                </div>
+                <div class="settings-option">
+                    <span class="settings-label">Sincronização em Nuvem</span>
+                    <label class="toggle" for="cloudSync">
+                        <input type="checkbox" id="cloudSync">
+                        <span class="slider"></span>
+                        <span class="sr-only">Ativar sincronização em nuvem</span>
+                    </label>
+                </div>
+
+                <div class="settings-option">
+                    <span class="settings-label">Modo Premium</span>
+                    <label class="toggle" for="premiumMode">
+                        <input type="checkbox" id="premiumMode">
+                        <span class="slider"></span>
+                        <span class="sr-only">Ativar modo premium</span>
+                    </label>
+                </div>
+
+                <div class="theme-selector">
+                    <div class="theme-option active" data-theme="dark">Escuro</div>
+                    <div class="theme-option" data-theme="light">Claro</div>
+                    <div class="theme-option" data-theme="high-contrast">Alto Contraste</div>
+                </div>
+            </div>
+        </aside>
+        
+        <footer>
+            <div class="footer-copyright">
+                © 2025 LinguaTrans Pro. Todos os direitos reservados.
+            </div>
+            <div class="footer-links">
+                <a href="#" class="footer-link">Privacidade</a>
+                <a href="#" class="footer-link">Termos</a>
+                <a href="#" class="footer-link">Suporte</a>
+                <a href="#" class="footer-link" id="debugBtn">Debug</a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Help System -->
+    <div class="help-system">
+        <button class="help-btn" id="helpButton" aria-label="Ajuda e tutorial" title="Ajuda">
+            <i class="fas fa-question"></i>
+            <span class="sr-only">Ajuda</span>
+        </button>
+    </div>
+
+    <!-- Modal de Login -->
+    <div class="login-modal" id="loginModal">
+        <div class="modal-content">
+            <h3>Entrar no LinguaTrans Pro</h3>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="seu@email.com">
+            </div>
+            <div class="form-group">
+                <label>Senha</label>
+                <input type="password" id="loginPassword" placeholder="Sua senha">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" id="doLogin">
+                Entrar
+            </button>
+            <button class="btn btn-secondary" style="width: 100%;" id="showRegister">
+                Criar Conta
+            </button>
+            <button class="btn btn-secondary" style="width: 100%; margin-top: 10px;" id="closeLogin">
+                Fechar
+            </button>
+        </div>
+    </div>
+
+     <!-- Modal de Documentos -->
+    <div class="document-modal" id="documentModal">
+        <div class="modal-content">
+            <h3>Traduzir Documento</h3>
+            <div class="form-group">
+                <label>Selecionar arquivo</label>
+                <input type="file" id="documentFile" accept=".txt,.pdf,.doc,.docx,.jpg,.png" placeholder="doc">
+            </div>
+            <div class="document-preview" id="documentPreview">
+                <p>Pré-visualização do documento aparecerá aqui...</p>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="documentProgress" style="width: 0%"></div>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-bottom: 10px;" id="translateDocument">
+                Traduzir Documento
+            </button>
+            <button class="btn btn-secondary" style="width: 100%;" id="closeDocument">
+                Fechar
+            </button>
+        </div>
+    </div>
+
+    <div class="tutorial-overlay" id="tutorialOverlay">
+        <div class="tutorial-step" data-step="1">
+            <h3>Bem-vindo ao LinguaTrans Pro</h3>
+            <p>Este é um guia rápido para usar o tradutor profissional</p>
+            <div class="tutorial-nav">
+                <button class="tutorial-btn tutorial-close" id="tutorialClose">Sair</button>
+                <button class="tutorial-btn tutorial-next" data-next="2">Próximo</button>
+            </div>
+        </div>
+        <div class="tutorial-step" data-step="2" style="display: none;">
+            <h3>Seleção de Idiomas</h3>
+            <p>Clique nos seletores de idioma para escolher entre mais de 20 línguas diferentes</p>
+            <div class="tutorial-nav">
+                <button class="tutorial-btn tutorial-prev" data-prev="1">Anterior</button>
+                <button class="tutorial-btn tutorial-next" data-next="3">Próximo</button>
+            </div>
+        </div>
+        <div class="tutorial-step" data-step="3" style="display: none;">
+            <h3>Tradução Avançada</h3>
+            <p>Use os botões de ação para copiar, salvar ou ouvir as traduções</p>
+            <div class="tutorial-nav">
+                <button class="tutorial-btn tutorial-prev" data-prev="2">Anterior</button>
+                <button class="tutorial-btn tutorial-close" id="tutorialEnd">Começar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Hidden file input for import -->
+    <input type="file" id="fileInput" accept=".json,.csv,.txt" style="display: none;">
+     
+    <!--Script do menu hamburguer-->
+    <script>
+        // JavaScript para o menu hamburger
+        document.addEventListener('DOMContentLoaded', function() {
+            const hamburgerMenu = document.getElementById('hamburgerMenu');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            // Toggle do menu hamburger
+            hamburgerMenu.addEventListener('click', function() {
+                this.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+            });
+            
+            // Fechar menu ao clicar em um link
+            const mobileNavItems = document.querySelectorAll('.mobile-nav-item');
+            mobileNavItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    hamburgerMenu.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                    
+                    // Scroll para a seção correspondente
+                    const section = item.getAttribute('data-section');
+                    const targetElement = document.querySelector(`.${section}-card`);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+            
+            // Botões do menu móvel
+            document.getElementById('mobileLoginBtn').addEventListener('click', function() {
+                document.getElementById('loginModal').classList.add('active');
+                hamburgerMenu.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            document.getElementById('mobileDocumentBtn').addEventListener('click', function() {
+                document.getElementById('documentModal').classList.add('active');
+                hamburgerMenu.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            document.getElementById('mobilePremiumBtn').addEventListener('click', function() {
+                document.getElementById('premiumBtn').click();
+                hamburgerMenu.classList.remove('active');
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            // Controles de fonte móveis
+            document.getElementById('mobileFontDecrease').addEventListener('click', function() {
+                document.getElementById('fontDecrease').click();
+            });
+            
+            document.getElementById('mobileFontReset').addEventListener('click', function() {
+                document.getElementById('fontReset').click();
+            });
+            
+            document.getElementById('mobileFontIncrease').addEventListener('click', function() {
+                document.getElementById('fontIncrease').click();
+            });
+            
+            // Fechar menu ao pressionar ESC
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+                    hamburgerMenu.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+            
+            // Fechar menu ao clicar fora
+            document.addEventListener('click', function(e) {
+                if (mobileMenu.classList.contains('active') && 
+                    !mobileMenu.contains(e.target) && 
+                    !hamburgerMenu.contains(e.target)) {
+                    hamburgerMenu.classList.remove('active');
+                    mobileMenu.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+    </script>
+
+    <script>
+        // =============================================
+        // CORE APPLICATION MODULES
+        // =============================================
+
+        // 1. Language Manager
+        const languageManager = {
+            supportedLanguages: {
+                'pt': { name: 'Português', flag: '🇵🇹', code: 'pt', nativeName: 'Português' },
+                'ch': { name: 'Changana', flag: '🇲🇿', code: 'ch', nativeName: 'XiChangana' },
+                'en': { name: 'English', flag: '🇺🇸', code: 'en', nativeName: 'English' },
+                'es': { name: 'Español', flag: '🇪🇸', code: 'es', nativeName: 'Español' },
+                'fr': { name: 'Français', flag: '🇫🇷', code: 'fr', nativeName: 'Français' },
+                'de': { name: 'Deutsch', flag: '🇩🇪', code: 'de', nativeName: 'Deutsch' },
+                'it': { name: 'Italiano', flag: '🇮🇹', code: 'it', nativeName: 'Italiano' },
+                'ja': { name: '日本語', flag: '🇯🇵', code: 'ja', nativeName: '日本語' },
+                'zh': { name: '中文', flag: '🇨🇳', code: 'zh', nativeName: '中文' },
+                'ar': { name: 'العربية', flag: '🇸🇦', code: 'ar', nativeName: 'العربية' },
+                'emk': { name: 'Emakhuwa', flag: '🇲🇿', code: 'emk', nativeName: 'Emakhuwa' },
+                'lom': { name: 'Lomwe', flag: '🇲🇿', code: 'lom', nativeName: 'Elomwe' },
+                'sena': { name: 'Sena', flag: '🇲🇿', code: 'sena', nativeName: 'Cisena' },
+                'chw': { name: 'Chuwabo', flag: '🇲🇿', code: 'chw', nativeName: 'Echuwabo' },
+                'nyu': { name: 'Nyungwe', flag: '🇲🇿', code: 'nyu', nativeName: 'Cinyungwe' },
+                'nya': { name: 'Nyanja', flag: '🇲🇿', code: 'nya', nativeName: 'Cinyanja' },
+                'tsw': { name: 'Tswa', flag: '🇲🇿', code: 'tsw', nativeName: 'Xitswa' },
+                'cop': { name: 'Copi', flag: '🇲🇿', code: 'cop', nativeName: 'Cicopi' },
+                'yao': { name: 'Yao', flag: '🇲🇿', code: 'yao', nativeName: 'Ciyao' }
+            },
+
+            currentSource: 'pt',
+            currentTarget: 'ch',
+
+            init() {
+                this.renderLanguageDropdowns();
+                this.setupLanguageEvents();
+            },
+
+            renderLanguageDropdowns() {
+                const sourceDropdown = document.getElementById('sourceLanguageDropdown');
+                const targetDropdown = document.getElementById('targetLanguageDropdown');
+
+                sourceDropdown.innerHTML = '';
+                targetDropdown.innerHTML = '';
+
+                Object.entries(this.supportedLanguages).forEach(([code, lang]) => {
+                    if (code !== this.currentTarget) {
+                        const option = document.createElement('div');
+                        option.className = 'language-option';
+                        option.innerHTML = `${lang.flag} ${lang.name}`;
+                        option.dataset.code = code;
+                        sourceDropdown.appendChild(option);
+                    }
+
+                    if (code !== this.currentSource) {
+                        const option = document.createElement('div');
+                        option.className = 'language-option';
+                        option.innerHTML = `${lang.flag} ${lang.name}`;
+                        option.dataset.code = code;
+                        targetDropdown.appendChild(option);
+                    }
+                });
+            },
+
+            setupLanguageEvents() {
+                const sourceSelector = document.getElementById('sourceLanguage');
+                const targetSelector = document.getElementById('targetLanguage');
+
+                sourceSelector.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    document.getElementById('sourceLanguageDropdown').classList.toggle('show');
+                    document.getElementById('targetLanguageDropdown').classList.remove('show');
+                });
+
+                targetSelector.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    document.getElementById('targetLanguageDropdown').classList.toggle('show');
+                    document.getElementById('sourceLanguageDropdown').classList.remove('show');
+                });
+
+                // Fechar dropdowns ao clicar fora
+                document.addEventListener('click', () => {
+                    document.getElementById('sourceLanguageDropdown').classList.remove('show');
+                    document.getElementById('targetLanguageDropdown').classList.remove('show');
+                });
+
+                // Language selection
+                document.getElementById('sourceLanguageDropdown').addEventListener('click', (e) => {
+                    if (e.target.classList.contains('language-option')) {
+                        const code = e.target.dataset.code;
+                        this.setSourceLanguage(code);
+                    }
+                });
+
+                document.getElementById('targetLanguageDropdown').addEventListener('click', (e) => {
+                    if (e.target.classList.contains('language-option')) {
+                        const code = e.target.dataset.code;
+                        this.setTargetLanguage(code);
+                    }
+                });
+            },
+
+            setSourceLanguage(code) {
+                this.currentSource = code;
+                const lang = this.supportedLanguages[code];
+                document.querySelector('#sourceLanguage .language-flag').textContent = lang.flag;
+                document.querySelector('#sourceLanguage .language-name').textContent = lang.name;
+                this.renderLanguageDropdowns();
+                showToast(`Idioma de origem alterado para ${lang.name}`);
+            },
+
+            setTargetLanguage(code) {
+                this.currentTarget = code;
+                const lang = this.supportedLanguages[code];
+                document.querySelector('#targetLanguage .language-flag').textContent = lang.flag;
+                document.querySelector('#targetLanguage .language-name').textContent = lang.name;
+                this.renderLanguageDropdowns();
+                showToast(`Idioma de destino alterado para ${lang.name}`);
+            },
+
+            addLanguage(code, languageData) {
+                this.supportedLanguages[code] = languageData;
+                this.renderLanguageDropdowns();
+            }
+        };
+
+        // 2. Translation Engine
+        const translationEngine = {
+            dictionaries: {
+                'pt-ch': {
+                    // Expanded Portuguese-Changana dictionary
+                    "olá": "xeweni",
+                    "bom dia": "matlho ni ku vona",
+                    "boa tarde": "masiku ni ku vona",
+                    "boa noite": "tindlela ni ku vona",
+                    "como está": "ku njhani",
+                    "estou bem": "ndzi kona",
+                    "obrigado": "ndza khensa",
+                    "muito obrigado": "ndza khensa swinene",
+                    "por favor": "ndzi kombela",
+                    "de nada": "ha ku nandzu",
+                    "com licença": "ndzi kombela ku ya",
+                    "desculpe": "ndzi rivaleli",
+                    "sim": "ina",
+                    "não": "e-e",
+                    "talvez": "kumbexana",
+                    "claro": "kahle",
+                    "quem": "mani",
+                    "o que": "yini",
+                    "onde": "kwihi",
+                    "quando": "rini",
+                    "por que": "hikokwini",
+                    "como": "kanjhi",
+                    "qual": "yihi",
+                    "quanto": "manga",
+                    "um": "n'we",
+                    "dois": "mbirhi",
+                    "três": "nharhu",
+                    "quatro": "mune",
+                    "cinco": "ntlhanu",
+                    "seis": "tsevu",
+                    "sete": "nkombo",
+                    "oito": "nhungu",
+                    "nove": "kaye",
+                    "dez": "khume",
+                    "família": "mutlangu",
+                    "pai": "tata",
+                    "mãe": "mama",
+                    "filho": "wana",
+                    "amigo": "mulandzeri",
+                    "casa": "yindlu",
+                    "escola": "xikolo",
+                    "comida": "swakudya",
+                    "água": "mati",
+                    "sol": "dyambu",
+                    "lua": "ngwedi",
+                    "terra": "misava",
+                    "fogo": "mullo",
+                    "árvore": "ntlhungu",
+                    "rio": "nambu",
+                    "montanha": "ntshava",
+                    "cidade": "doroba",
+                    "país": "tiko",
+                    "tempo": "nkarhi",
+                    "hoje": "namuntlha",
+                    "amanhã": "moso",
+                    "ontem": "vito",
+                    "agora": "sweswi",
+                    "grande": "kulobye",
+                    "pequeno": "untshwa",
+                    "bonito": "ntsako",
+                    "feliz": "tsakile",
+                    "triste": "nyenyetsi",
+                    "cantar": "vuyelela",
+                    "dançar": "chela",
+                    "trabalhar": "tirha",
+                    "estudar": "dyondza",
+                    "comer": "dya",
+                    "beber": "nwa",
+                    "dormir": "etlela",
+                    "ouvir": "yingisa",
+                    "ver": "vona",
+                    "falar": "vulavula"
+                },
+                'ch-pt': {}, // Will be auto-generated
+                'pt-emk': {
+                    "olá": "wewe",
+                    "bom dia": "nime mawa",
+                    "obrigado": "asimadje",
+                    "sim": "hina",
+                    "não": "a'a"
+                },
+                'pt-lom': {
+                    "olá": "muli", 
+                    "bom dia": "mwadzuka",
+                    "obrigado": "zikomo",
+                    "sim": "inde",
+                    "não": "ayi"
+                }
+                
+            },
+
+            init() {
+                // Generate reverse dictionary
+                console.log('🚀 Inicializando Translation Engine...');
+                this.generateReverseDictionary();
+            },
+
+            generateReverseDictionary() {
+                // Gerar dicionários reversos automaticamente
+                for (const [key, dict] of Object.entries(this.dictionaries)) {
+                    if (key.startsWith('pt-') && key !== 'ch-pt') {
+                        const reverseKey = key.split('-')[1] + '-pt';
+                        this.dictionaries[reverseKey] = {};
+
+                        for (const [portuguese, translation] of Object.entries(dict)) {
+                            this.dictionaries[reverseKey][translation] = portuguese;
+                        }
+                    }
+                }
+            },
+
+            translate(text, fromLang, toLang) {
+                if (!text.trim()) return '';
+
+                const direction = `${fromLang}-${toLang}`;
+                
+                
+                if (!this.dictionaries[direction]) {
+                    return `Direção de tradução não suportada: ${direction}`;
+                }
+
+               
+
+                const dictionary = this.dictionaries[direction];
+                const sentences = text.split(/(?<=[.!?])\s+/);
+                let translatedSentences = [];
+
+                for (let sentence of sentences) {
+                    if (!sentence.trim()) continue;
+
+                    const words = sentence.toLowerCase().split(/\s+/);
+                    let translatedWords = [];
+
+                    for (let i = 0; i < words.length; i++) {
+                        let word = words[i];
+                        const punctuation = word.match(/[.,!?;:]/g);
+                        const cleanWord = word.replace(/[.,!?;:]/g, '');
+
+                        // Try multi-word expressions first
+                        let foundExpression = false;
+                        if (i < words.length - 1) {
+                            const twoWordExpr = `${cleanWord} ${words[i+1].replace(/[.,!?;:]/g, '')}`;
+                            if (dictionary[twoWordExpr]) {
+                                translatedWords.push(dictionary[twoWordExpr]);
+                                i++;
+                                foundExpression = true;
+                            }
+                        }
+
+                        if (!foundExpression && dictionary[cleanWord]) {
+                            translatedWords.push(dictionary[cleanWord]);
+                        } else if (!foundExpression) {
+                            // If not found, keep original word (mark with *)
+                            translatedWords.push(`*${cleanWord}*`);
+                        }
+
+                        // Add punctuation back
+                        if (punctuation) {
+                            translatedWords[translatedWords.length - 1] += punctuation.join('');
+                        }
+                    }
+
+                    // Capitalize first letter
+                    if (translatedWords.length > 0) {
+                        let translatedSentence = translatedWords.join(' ');
+                        translatedSentence = translatedSentence.charAt(0).toUpperCase() + translatedSentence.slice(1);
+                        translatedSentences.push(translatedSentence);
+                    }
+                }
+
+                return translatedSentences.join(' ');
+            },
+
+            // Machine Learning component (simplified)
+            learnCorrection(original, wrongTranslation, correctTranslation) {
+                // In a real implementation, this would update translation patterns
+                console.log('Learning correction:', { original, wrongTranslation, correctTranslation });
+            }
+        };
+
+        // 3. UTILITY FUNCTIONS
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast';
+            
+            if (type === 'warning') {
+                toast.classList.add('warning');
+            } else if (type === 'error') {
+                toast.classList.add('error');
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        
+        // 3. Plugin System
+        class PluginManager {
+            constructor() {
+                this.plugins = new Map();
+                this.enabledPlugins = new Set();
+            }
+
+            registerPlugin(name, plugin) {
+                this.plugins.set(name, plugin);
+                if (plugin.autoEnable) {
+                    this.enablePlugin(name);
+                }
+            }
+
+            enablePlugin(name) {
+                const plugin = this.plugins.get(name);
+                if (plugin && plugin.enable) {
+                    plugin.enable();
+                    this.enabledPlugins.add(name);
+                }
+            }
+
+            disablePlugin(name) {
+                const plugin = this.plugins.get(name);
+                if (plugin && plugin.disable) {
+                    plugin.disable();
+                    this.enabledPlugins.delete(name);
+                }
+            }
+        }
+
+        // 4. Analytics and Statistics
+        const analytics = {
+            totalTranslations: 0,
+            charsTranslated: 0,
+            sessionStart: Date.now(),
+            favoriteCount: 0,
+
+            init() {
+                this.loadFromStorage();
+                console.log('✅ Analytics System inicializado');
+                this.updateDisplay();
+                this.setupChart();
+            },
+
+            recordTranslation(original, translated) {
+                this.totalTranslations++;
+                this.charsTranslated += original.length;
+                this.saveToStorage();
+                this.updateDisplay();
+
+                console.log(`📊 Estatísticas: ${this.totalTranslations} traduções, ${this.charsTranslated} caracteres`);
+            },
+
+            updateDisplay() {
+                document.getElementById('totalTranslations').textContent = this.totalTranslations;
+                document.getElementById('charsTranslated').textContent = this.formatNumber(this.charsTranslated);
+                document.getElementById('favoriteCount').textContent = this.favoriteCount;
+                
+                const sessionMinutes = Math.floor((Date.now() - this.sessionStart) / 60000);
+                document.getElementById('sessionTime').textContent = `${sessionMinutes}m`;
+            },
+
+            setupChart() {
+                const ctx = document.getElementById('usageChart').getContext('2d');
+                this.chart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'],
+                        datasets: [{
+                            label: 'Traduções por Dia',
+                            data: [12, 19, 8, 15, 12, 18, 10],
+                            borderColor: '#38b2ac',
+                            backgroundColor: 'rgba(56, 178, 172, 0.1)',
+                            tension: 0.4,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                },
+                                ticks: {
+                                    color: 'rgba(255, 255, 255, 0.7)'
+                                }
+                            }
+                        }
+                    }
+                });
+            },
+
+            formatNumber(num) {
+                if (num >= 1000000) {
+                    return (num / 1000000).toFixed(1) + 'M';
+                }
+                if (num >= 1000) {
+                    return (num / 1000).toFixed(1) + 'K';
+                }
+                return num.toString();
+            },
+
+            loadFromStorage() {
+                const data = localStorage.getItem('linguatrans-analytics');
+                if (data) {
+                    const parsed = JSON.parse(data);
+                    this.totalTranslations = parsed.totalTranslations || 0;
+                    this.charsTranslated = parsed.charsTranslated || 0;
+                    this.favoriteCount = parsed.favoriteCount || 0;
+                }
+            },
+
+            saveToStorage() {
+                const data = {
+                    totalTranslations: this.totalTranslations,
+                    charsTranslated: this.charsTranslated,
+                    favoriteCount: this.favoriteCount
+                };
+                localStorage.setItem('linguatrans-analytics', JSON.stringify(data));
+            }
+        };
+
+        // 5. Community Contributions
+        const community = {
+            contributions: [],
+
+            init() {
+                this.loadContributions();
+                this.renderCommunityList();
+            },
+
+            suggestTranslation(original, suggested, languagePair) {
+                const contribution = {
+                    id: Date.now(),
+                    original,
+                    suggested,
+                    languagePair,
+                    user: 'Usuário Local',
+                    votes: 1,
+                    status: 'pending',
+                    timestamp: new Date().toLocaleString()
+                };
+
+                this.contributions.unshift(contribution);
+                this.saveContributions();
+                this.renderCommunityList();
+                
+                showToast('Contribuição enviada para revisão da comunidade!');
+            },
+
+            renderCommunityList() {
+                const list = document.getElementById('communityList');
+                list.innerHTML = '';
+
+                if (this.contributions.length === 0) {
+                    list.innerHTML = '<div class="community-item"><div class="community-text">Nenhuma contribuição ainda</div></div>';
+                    return;
+                }
+
+                this.contributions.slice(0, 5).forEach(item => {
+                    const communityItem = document.createElement('div');
+                    communityItem.className = 'community-item';
+                    communityItem.innerHTML = `
+                        <div class="community-text">${item.original.substring(0, 25)}${item.original.length > 25 ? '...' : ''}</div>
+                        <div class="community-meta">
+                            <span>${item.languagePair}</span>
+                            <span>👍 ${item.votes}</span>
+                        </div>
+                    `;
+                    list.appendChild(communityItem);
+                });
+            },
+
+            loadContributions() {
+                const data = localStorage.getItem('linguatrans-community');
+                if (data) {
+                    this.contributions = JSON.parse(data);
+                }
+            },
+
+            saveContributions() {
+                localStorage.setItem('linguatrans-community', JSON.stringify(this.contributions));
+            }
+        };
+
+        // 6. Premium Features Manager
+        const premiumManager = {
+            isPremium: false,
+            features: {
+                'offline-translation': { premium: true, name: 'Tradução Offline' },
+                'unlimited-history': { premium: true, name: 'Histórico Ilimitado' },
+                'voice-translation': { premium: true, name: 'Tradução por Voz' },
+                'document-translation': { premium: true, name: 'Tradução de Documentos' },
+                'priority-support': { premium: true, name: 'Suporte Prioritário' }
+            },
+
+            init() {
+                this.loadPremiumStatus();
+                this.updatePremiumUI();
+            },
+
+            loadPremiumStatus() {
+                this.isPremium = localStorage.getItem('linguatrans-premium') === 'true';
+            },
+
+            activatePremium() {
+                this.isPremium = true;
+                localStorage.setItem('linguatrans-premium', 'true');
+                this.updatePremiumUI();
+                showToast('Modo Premium ativado!', 'success');
+            },
+
+            updatePremiumUI() {
+                const premiumToggle = document.getElementById('premiumMode');
+                const premiumBtn = document.getElementById('premiumBtn');
+                
+                if (premiumToggle) {
+                    premiumToggle.checked = this.isPremium;
+                }
+                
+                if (premiumBtn) {
+                    if (this.isPremium) {
+                        premiumBtn.innerHTML = '<i class="fas fa-crown"></i> Premium Ativo';
+                        premiumBtn.style.background = 'linear-gradient(90deg, #ffd700, #ffed4e)';
+                        premiumBtn.style.color = '#000';
+                    }
+                }
+
+                // Update feature accessibility
+                this.updateFeatureAccess();
+            },
+
+            updateFeatureAccess() {
+                // In a real implementation, this would enable/disable premium features
+            },
+
+            checkFeatureAccess(feature) {
+                return !this.features[feature]?.premium || this.isPremium;
+            }
+        };
+
+        // 7. Theme Manager
+        const themeManager = {
+            currentTheme: 'dark',
+
+            init() {
+                this.loadTheme();
+                this.setupThemeEvents();
+            },
+
+            loadTheme() {
+                const savedTheme = localStorage.getItem('linguatrans-theme');
+                if (savedTheme) {
+                    this.setTheme(savedTheme);
+                }
+            },
+
+            setTheme(themeName) {
+                this.currentTheme = themeName;
+                document.body.className = themeName + '-theme';
+                
+                // Update theme selector
+                document.querySelectorAll('.theme-option').forEach(option => {
+                    option.classList.remove('active');
+                    if (option.dataset.theme === themeName) {
+                        option.classList.add('active');
+                    }
+                });
+                
+                localStorage.setItem('linguatrans-theme', themeName);
+            },
+
+            setupThemeEvents() {
+                document.querySelectorAll('.theme-option').forEach(option => {
+                    option.addEventListener('click', () => {
+                        this.setTheme(option.dataset.theme);
+                    });
+                });
+            }
+        };
+
+        // 8. Data Manager (Export/Import)
+        const dataManager = {
+            async exportData(format = 'json') {
+                const data = {
+                    history: historyManager.getHistory(),
+                    favorites: favoritesManager.getFavorites(),
+                    settings: this.getSettings(),
+                    analytics: analytics,
+                    timestamp: new Date().toISOString()
+                };
+
+                let content, mimeType, extension;
+
+                switch (format) {
+                    case 'json':
+                        content = JSON.stringify(data, null, 2);
+                        mimeType = 'application/json';
+                        extension = 'json';
+                        break;
+                    case 'csv':
+                        content = this.convertToCSV(data);
+                        mimeType = 'text/csv';
+                        extension = 'csv';
+                        break;
+                    case 'txt':
+                        content = this.convertToTXT(data);
+                        mimeType = 'text/plain';
+                        extension = 'txt';
+                        break;
+                    default:
+                        throw new Error(`Formato não suportado: ${format}`);
+                }
+
+                this.downloadFile(content, `linguatrans-backup.${extension}`, mimeType);
+                showToast(`Dados exportados como ${format.toUpperCase()}`);
+            },
+
+            async importData(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    
+                    reader.onload = (e) => {
+                        try {
+                            const data = JSON.parse(e.target.result);
+                            this.validateImportData(data);
+                            this.applyImportedData(data);
+                            resolve(data);
+                            showToast('Dados importados com sucesso!');
+                        } catch (error) {
+                            reject(error);
+                            showToast('Erro ao importar dados', 'error');
+                        }
+                    };
+                    
+                    reader.onerror = () => reject(new Error('Erro ao ler arquivo'));
+                    reader.readAsText(file);
+                });
+            },
+
+            downloadFile(content, fileName, mimeType) {
+                const blob = new Blob([content], { type: mimeType });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            },
+
+            getSettings() {
+                return {
+                    theme: themeManager.currentTheme,
+                    premium: premiumManager.isPremium,
+                    autoTranslate: document.getElementById('autoTranslate').checked,
+                    voiceEnabled: document.getElementById('voiceEnabled').checked
+                };
+            },
+
+            validateImportData(data) {
+                if (!data.history || !data.favorites || !data.settings) {
+                    throw new Error('Dados de importação inválidos');
+                }
+            },
+
+            applyImportedData(data) {
+                if (data.history) historyManager.setHistory(data.history);
+                if (data.favorites) favoritesManager.setFavorites(data.favorites);
+                if (data.settings) {
+                    themeManager.setTheme(data.settings.theme || 'dark');
+                    if (data.settings.premium) premiumManager.activatePremium();
+                    // Apply other settings...
+                }
+            }
+        };
+
+        // 9. Help and Tutorial System
+        const tutorial = {
+            currentStep: 1,
+            totalSteps: 3,
+
+            init() {
+                this.setupTutorialEvents();
+            },
+
+            setupTutorialEvents() {
+                const helpBtn = document.getElementById('helpButton');
+                const tutorialOverlay = document.getElementById('tutorialOverlay');
+                const tutorialClose = document.getElementById('tutorialClose');
+                const tutorialEnd = document.getElementById('tutorialEnd');
+
+                helpBtn.addEventListener('click', () => {
+                    this.showTutorial();
+                });
+
+                tutorialClose.addEventListener('click', () => {
+                    this.hideTutorial();
+                });
+
+                tutorialEnd.addEventListener('click', () => {
+                    this.hideTutorial();
+                });
+
+                // Navigation between steps
+                document.querySelectorAll('.tutorial-next').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const nextStep = parseInt(e.target.dataset.next);
+                        this.showStep(nextStep);
+                    });
+                });
+
+                document.querySelectorAll('.tutorial-prev').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const prevStep = parseInt(e.target.dataset.prev);
+                        this.showStep(prevStep);
+                    });
+                });
+            },
+
+            showTutorial() {
+                this.currentStep = 1;
+                this.showStep(1);
+                document.getElementById('tutorialOverlay').classList.add('active');
+            },
+
+            hideTutorial() {
+                document.getElementById('tutorialOverlay').classList.remove('active');
+            },
+
+            showStep(step) {
+                document.querySelectorAll('.tutorial-step').forEach(el => {
+                    el.style.display = 'none';
+                });
+                
+                const stepEl = document.querySelector(`.tutorial-step[data-step="${step}"]`);
+                if (stepEl) {
+                    stepEl.style.display = 'block';
+                    this.currentStep = step;
+                }
+            }
+        };
+
+        // =============================================
+        // UI COMPONENTS AND UTILITIES
+        // =============================================
+
+        // History Manager
+        const historyManager = {
+            history: [],
+
+            init() {
+                this.loadHistory();
+                this.renderHistory();
+            },
+
+            addToHistory(original, translated, direction) {
+                const item = {
+                    id: Date.now(),
+                    original,
+                    translated,
+                    direction,
+                    timestamp: new Date().toLocaleString()
+                };
+
+                this.history.unshift(item);
+                
+                // Keep only last 50 items
+                if (this.history.length > 50) {
+                    this.history = this.history.slice(0, 50);
+                }
+
+                this.saveHistory();
+                this.renderHistory();
+            },
+
+            renderHistory() {
+                const list = document.getElementById('historyList');
+                list.innerHTML = '';
+
+                if (this.history.length === 0) {
+                    list.innerHTML = '<div class="history-item"><div class="history-text">Nenhuma tradução no histórico</div></div>';
+                    return;
+                }
+
+                this.history.slice(0, 10).forEach(item => {
+                    const historyItem = document.createElement('div');
+                    historyItem.className = 'history-item';
+                    historyItem.innerHTML = `
+                        <div class="history-text">${item.original.substring(0, 30)}${item.original.length > 30 ? '...' : ''}</div>
+                        <div class="history-meta">
+                            <span>${item.direction}</span>
+                            <span>${item.timestamp}</span>
+                        </div>
+                    `;
+                    
+                    historyItem.addEventListener('click', () => {
+                        document.getElementById('inputText').value = item.original;
+                        document.getElementById('outputText').value = item.translated;
+                        updateCharCount();
+                        showToast('Tradução carregada do histórico', 'success');
+                    });
+
+                    list.appendChild(historyItem);
+                });
+            },
+
+            loadHistory() {
+                const data = localStorage.getItem('linguatrans-history');
+                if (data) {
+                    this.history = JSON.parse(data);
+                }
+            },
+
+            saveHistory() {
+                localStorage.setItem('linguatrans-history', JSON.stringify(this.history));
+            },
+
+            getHistory() {
+                return this.history;
+            },
+
+            setHistory(newHistory) {
+                this.history = newHistory;
+                this.saveHistory();
+                this.renderHistory();
+            }
+        };
+
+        // Favorites Manager
+        const favoritesManager = {
+            favorites: [],
+
+            init() {
+                this.loadFavorites();
+                this.renderFavorites();
+            },
+
+            addFavorite(original, translated, direction) {
+                const item = {
+                    id: Date.now(),
+                    original,
+                    translated,
+                    direction,
+                    timestamp: new Date().toLocaleString()
+                };
+
+                // Check if already exists
+                const exists = this.favorites.some(fav => 
+                    fav.original === item.original && fav.translated === item.translated
+                );
+
+                if (exists) {
+                    showToast('Esta tradução já está nos favoritos', 'warning');
+                    return;
+                }
+
+                this.favorites.unshift(item);
+                
+                // Keep only last 20 favorites
+                if (this.favorites.length > 20) {
+                    this.favorites = this.favorites.slice(0, 20);
+                }
+
+                this.saveFavorites();
+                this.renderFavorites();
+                analytics.favoriteCount = this.favorites.length;
+                analytics.updateDisplay();
+                
+                showToast('Tradução adicionada aos favoritos', 'success');
+            },
+
+            renderFavorites() {
+                const list = document.getElementById('favoritesList');
+                list.innerHTML = '';
+
+                if (this.favorites.length === 0) {
+                    list.innerHTML = '<div class="favorite-item"><div class="favorite-text">Nenhum favorito</div></div>';
+                    return;
+                }
+
+                this.favorites.slice(0, 10).forEach(item => {
+                    const favoriteItem = document.createElement('div');
+                    favoriteItem.className = 'favorite-item';
+                    favoriteItem.innerHTML = `
+                        <div class="favorite-text">${item.original.substring(0, 30)}${item.original.length > 30 ? '...' : ''}</div>
+                        <div class="favorite-meta">
+                            <span>${item.direction}</span>
+                            <span><i class="fas fa-star"></i></span>
+                        </div>
+                    `;
+                    
+                    favoriteItem.addEventListener('click', () => {
+                        document.getElementById('inputText').value = item.original;
+                        document.getElementById('outputText').value = item.translated;
+                        updateCharCount();
+                        showToast('Tradução carregada dos favoritos', 'success');
+                    });
+
+                    list.appendChild(favoriteItem);
+                });
+            },
+
+            loadFavorites() {
+                const data = localStorage.getItem('linguatrans-favorites');
+                if (data) {
+                    this.favorites = JSON.parse(data);
+                }
+            },
+
+            saveFavorites() {
+                localStorage.setItem('linguatrans-favorites', JSON.stringify(this.favorites));
+            },
+
+            getFavorites() {
+                return this.favorites;
+            },
+
+            setFavorites(newFavorites) {
+                this.favorites = newFavorites;
+                this.saveFavorites();
+                this.renderFavorites();
+            }
+        };
+
+       
+
+
+
+        // Utility Functions
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = 'toast';
+            
+            if (type === 'warning') {
+                toast.classList.add('warning');
+            } else if (type === 'error') {
+                toast.classList.add('error');
+            }
+            
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function updateCharCount() {
+            const inputCount = document.getElementById('inputText').value.length;
+            const outputCount = document.getElementById('outputText').value.length;
+            
+            document.getElementById('inputCharCount').textContent = `${inputCount}/5000`;
+            document.getElementById('outputCharCount').textContent = `${outputCount}/5000`;
+            
+             // Mudar cor se passar do limite
+            if (inputCount > 5000) {
+                document.getElementById('inputCharCount').style.color = 'var(--warning)';
+            } else {
+                document.getElementById('inputCharCount').style.color = 'var(--gray-500)';
+            }
+            
+            if (outputCount > 5000) {
+                document.getElementById('outputCharCount').style.color = 'var(--warning)';
+            } else {
+                document.getElementById('outputCharCount').style.color = 'var(--gray-500)';
+            }
+        }
+
+        function handleTranslation() {
+            const text = document.getElementById('inputText').value.trim();
+            
+            if (!text) {
+                showToast('Por favor, digite algum texto para traduzir', 'warning');
+                return;
+            }
+
+            if (text.length > 5000) {
+                showToast('Texto muito longo. Máximo de 5000 caracteres.', 'warning');
+                return;
+            }
+        }    
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // =============================================
+        // APPLICATION INITIALIZATION
+        // =============================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize all modules
+            languageManager.init();
+            translationEngine.init();
+            analytics.init();
+            community.init();
+            premiumManager.init();
+            themeManager.init();
+            historyManager.init();
+            favoritesManager.init();
+            tutorial.init();
+
+
+            // =============================================
+            // INICIALIZAR SISTEMA DE GRAMÁTICA E DICIONÁRIO
+            // =============================================
+            initializeGrammarSystem();
+
+
+            // Set up event listeners
+            setupEventListeners();
+            
+            // Check if first time user
+            const firstTime = !localStorage.getItem('linguatrans-first-visit');
+            if (firstTime) {
+                setTimeout(() => {
+                    tutorial.showTutorial();
+                    localStorage.setItem('linguatrans-first-visit', 'true');
+                }, 1000);
+            }
+            console.log('🚀 LinguaTrans Pro totalmente inicializado - Gramática e Dicionário ativos!');
+        });
+
+            // =============================================
+            // GRAMMAR AND DICTIONARY INTEGRATION
+            // =============================================
+
+            // Dictionary Database
+        const dictionaryDatabase = {
+        'pt': {
+            'casa': {
+                word: 'casa',
+                phonetic: '/ˈka.zɐ/',
+                type: 'substantivo',
+                definitions: [
+                    'Edificação para habitação',
+                    'Lar, domicílio',
+                    'Família, linhagem'
+                ],
+                examples: [
+                    'Eles compraram uma casa nova.',
+                    'Vou para casa agora.',
+                    'A casa real portuguesa.'
+                ],
+                synonyms: ['residência', 'lar', 'moradia', 'vivenda'],
+                grammar: {
+                gender: 'feminino',
+                plural: 'casas'
+                }
+            },
+            'comer': {
+                word: 'comer',
+                phonetic: '/koˈmeɾ/',
+                type: 'verbo',
+                definitions: [
+                        'Ingerir alimentos',
+                        'Consumir, gastar'
+                ],
+                examples: [
+                    'Vamos comer pizza hoje.',
+                    'Esse carro come muita gasolina.'
+                ],
+                synonyms: ['alimentar-se', 'ingerir', 'devorar'],
+                conjugations: {
+                present: ['como', 'comes', 'come', 'comemos', 'comeis', 'comem'],
+                past: ['comi', 'comeste', 'comeu', 'comemos', 'comestes', 'comeram']
+                        }
+            },
+            'feliz': {
+                word: 'feliz',
+                phonetic: '/feˈlis/',
+                type: 'adjetivo',
+                definitions: [
+                    'Que sente felicidade',
+                    'Contentre, satisfeito',
+                    'Bem-sucedido'
+                ],
+                examples: [
+                    'Ela está muito feliz hoje.',
+                    'Um feliz acontecimento.'
+                ],
+                synonyms: ['alegre', 'contente', 'satisfeito', 'radiante'],
+                grammar: {
+                    gender: 'uniforme',
+                    plural: 'felizes'
+                }
+            }
+            },
+            'ch': {
+            'xeweni': {
+                word: 'xeweni',
+                phonetic: '/ʃɛˈwɛni/',
+                type: 'saudação',
+                definitions: [
+                    'Olá, saudação de cumprimento'
+                ],
+                examples: [
+                    'Xeweni, ku njhani?',
+                    'Xeweni wena!'
+                ],
+                synonyms: ['xeweni'],
+                grammar: {
+                    usage: 'informal'
+                }
+            },
+            'yindlu': {
+                word: 'yindlu',
+                phonetic: '/jinˈdlu/',
+                type: 'substantivo',
+                definitions: [
+                    'Casa, habitação',
+                    'Lar, residência'
+                ],
+                examples: [
+                    'Yindlu leyintsha.',
+                    'Ndzi ya eyindlwini.'
+                ],
+                synonyms: ['yindlu', 'kaya'],
+                grammar: {
+                    class: '9',
+                    plural: 'tindlu'
+                }
+            },
+            'dya': {
+                word: 'dya',
+                phonetic: '/dja/',
+                type: 'verbo',
+                definitions: [
+                    'Comer, alimentar-se'
+                ],
+                examples: [
+                    'Ndzi lava ku dya.',
+                    'Wena u dya yini?'
+                ],
+                synonyms: ['dya'],
+                conjugations: {
+                    present: ['ndzi dya', 'wena u dya', 'yena u dya', 'hina hi dya', 'nwina mi dya', 'vona va dya']
+                }
+            }
+        }
+    };
+
+    // Grammar Rules Database
+    const grammarRules = {
+        'portuguese': [
+            {
+                id: 'pt-verb-conjugation',
+                title: 'Conjugação Verbal',
+                description: 'Os verbos em português se conjugam em três tempos básicos: presente, passado e futuro.',
+                examples: [
+                    'Presente: eu falo, tu falas, ele fala',
+                    'Passado: eu falei, tu falaste, ele falou',
+                    'Futuro: eu falarei, tu falarás, ele falará'
+                ],
+                category: 'verbos'
+            },
+            {
+                id: 'pt-gender',
+                title: 'Gênero dos Substantivos',
+                description: 'Substantivos em português podem ser masculinos ou femininos.',
+                examples: [
+                    'Masculino: o livro, o menino, o carro',
+                    'Feminino: a casa, a menina, a mesa'
+                ],
+                category: 'substantivos'
+            }
+        ],
+        'changana': [
+            {
+                id: 'ch-noun-classes',
+                title: 'Classes de Substantivos',
+                description: 'Changana usa um sistema de classes de substantivos similar a outras línguas bantu.',
+                examples: [
+                    'Classe 1: mu- (pessoas) - munhu (pessoa)',
+                    'Classe 2: va- (plural pessoas) - vanhu (pessoas)',
+                    'Classe 9: yi- (objetos) - yindlu (casa)',
+                    'Classe 10: ti- (plural objetos) - tindlu (casas)'
+                ],
+                category: 'substantivos'
+            },
+            {
+                id: 'ch-verb-conjugation',
+                title: 'Conjugação Verbal',
+                description: 'Verbos em changana usam prefixos para indicar sujeito e tempo.',
+                examples: [
+                    'ndzi dya - eu como',
+                    'wena u dya - tu comes',
+                    'yena u dya - ele/ela come',
+                    'hina hi dya - nós comemos'
+                ],
+                category: 'verbos'
+            }
+        ]
+    };
+
+    // Grammar Analyzer Class
+    class GrammarAnalyzer {
+        analyzePortuguese(text) {
+            const words = text.toLowerCase().split(/\s+/);
+            const analysis = {
+                wordCount: words.length,
+                verbs: [],
+                nouns: [],
+                adjectives: [],
+                adverbs: [],
+                suggestions: [],
+                structure: ''
+            };
+
+            // Simple part-of-speech tagging
+            words.forEach(word => {
+                const cleanWord = word.replace(/[.,!?;:]/g, '');
+            
+                if (this.isVerb(cleanWord)) {
+                    analysis.verbs.push(cleanWord);
+                } else if (this.isNoun(cleanWord)) {
+                    analysis.nouns.push(cleanWord);
+                } else if (this.isAdjective(cleanWord)) {
+                    analysis.adjectives.push(cleanWord);
+                } else if (this.isAdverb(cleanWord)) {
+                    analysis.adverbs.push(cleanWord);
+                }
+            });
+
+            analysis.structure = this.analyzeSentenceStructure(words);
+            analysis.suggestions = this.generateSuggestions(analysis);
+
+            return analysis;
+        }
+
+        analyzeChangana(text) {
+            const words = text.toLowerCase().split(/\s+/);
+            const analysis = {
+                wordCount: words.length,
+                nounClasses: [],
+                verbs: [],
+                structure: '',
+                culturalNotes: []
+            };
+
+            words.forEach(word => {
+                if (word.startsWith('mu-') || word.startsWith('ma-') || 
+                    word.startsWith('va-') || word.startsWith('ti-') ||
+                    word.startsWith('yi-') || word.startsWith('swa-')) {
+                    analysis.nounClasses.push(word);
+                }
+            
+                if (this.isChanganaVerb(word)) {
+                    analysis.verbs.push(word);
+                }
+            });
+
+            analysis.structure = this.analyzeChanganaStructure(words);
+            analysis.culturalNotes = this.generateCulturalNotes(text);
+
+            return analysis;
+        }
+
+        isVerb(word) {
+            const verbEndings = ['ar', 'er', 'ir', 'ando', 'endo', 'indo'];
+            return verbEndings.some(ending => word.endsWith(ending));
+        }
+
+        isNoun(word) {
+            return word.length > 3 && !this.isVerb(word) && !this.isAdjective(word);
+        }
+
+        isAdjective(word) {
+            const adjEndings = ['oso', 'osa', 'vel', 'ível'];
+            return adjEndings.some(ending => word.endsWith(ending));
+        }
+
+        isAdverb(word) {
+            return word.endsWith('mente');
+        }
+
+        isChanganaVerb(word) {
+            const commonVerbs = ['dya', 'nwa', 'vona', 'vulavula', 'tirha', 'famba'];
+            return commonVerbs.includes(word) || word.includes('ku ');
+        }
+
+        analyzeSentenceStructure(words) {
+            if (words.length < 3) return 'Frase muito curta para análise estrutural detalhada';
+        
+            const hasSubject = words.some(w => this.isNoun(w) || w === 'eu' || w === 'tu' || w === 'ele' || w === 'ela');
+            const hasVerb = words.some(w => this.isVerb(w));
+            const hasObject = words.length > 2 && hasSubject && hasVerb;
+
+            if (hasSubject && hasVerb && hasObject) {
+                return 'Estrutura completa: Sujeito + Verbo + Objeto';
+            } else if (hasSubject && hasVerb) {
+                return 'Estrutura básica: Sujeito + Verbo';
+            } else {
+                return 'Estrutura incompleta ou fragmentada';
+            }
+        }
+
+        analyzeChanganaStructure(words) {
+            if (words.length < 2) return 'Frase muito curta';
+        
+            const hasPrefix = words.some(w => w.startsWith('ndzi') || w.startsWith('u') || w.startsWith('hi') || w.startsWith('mi'));
+            const hasVerb = words.some(w => this.isChanganaVerb(w));
+
+            if (hasPrefix && hasVerb) {
+                return 'Estrutura SVO identificada (Sujeito-Verbo-Objeto)';
+            } else {
+                return 'Padrão gramatical changana detectado';
+            }
+        }
+
+        generateSuggestions(analysis) {
+            const suggestions = [];
+        
+            if (analysis.verbs.length === 0) {
+                suggestions.push('Considere adicionar um verbo para formar uma frase completa');
+            }
+        
+            if (analysis.nouns.length === 0) {
+                suggestions.push('A frase poderia beneficiar-se de substantivos mais específicos');
+            }
+        
+            if (analysis.wordCount > 15) {
+            suggestions.push('Frase longa detectada - considere dividir em frases menores para melhor clareza');
+            }
+
+            return suggestions;
+        }
+
+        generateCulturalNotes(text) {
+            const notes = [];
+        
+            if (text.includes('xeweni')) {
+                notes.push('"xeweni" é uma saudação informal, similar a "olá" em português');
+            }
+        
+            if (text.includes('ndza khensa')) {
+                notes.push('"ndza khensa" significa "obrigado" - expressão de gratidão importante na cultura changana');
+            }
+
+            return notes;
+        }
+
+        compareGrammars(ptText, chText) {
+            return {
+                    similarities: [
+                        'Ambas as línguas usam predominantemente ordem SVO',
+                        'Ambas possuem sistemas de tempo verbal',
+                        'Ambas diferenciam singular e plural'
+                    ],
+                    differences: [
+                        'Português usa gênero gramatical (masculino/feminino)',
+                        'Changana usa sistema de classes de substantivos',
+                        'Changana usa prefixos para concordância gramatical'
+                    ],
+                    learningTips: [
+                        'Preste atenção aos prefixos em changana',
+                        'Practice a concordância de classes em changana'
+                    ]
+                };
+            }
+        }
+
+        // Dictionary Manager Class
+        class DictionaryManager {
+            search(word, language = 'pt') {
+                const normalizedWord = word.toLowerCase().trim();
+        
+                if (dictionaryDatabase[language] && dictionaryDatabase[language][normalizedWord]) {
+                    return dictionaryDatabase[language][normalizedWord];
+                }
+        
+                // Fuzzy search
+                for (const [key, entry] of Object.entries(dictionaryDatabase[language] || {})) {
+                    if (key.includes(normalizedWord) || normalizedWord.includes(key)) {
+                        return entry;
+                    }
+                }
+        
+                return null;
+            }
+
+            displayWordEntry(entry, language) {
+                if (!entry) return '<div class="word-entry"><div class="word-title">Palavra não encontrada</div></div>';
+
+                let html = `
+                        <div class="word-entry">
+                        <div class="word-header">
+                            <div>
+                                <div class="word-title">${entry.word}</div>
+                                <div class="word-phonetic">${entry.phonetic}</div>
+                            </div>
+                            <span class="word-type">${entry.type}</span>
+                        </div>
+                `;
+
+                if (entry.definitions && entry.definitions.length > 0) {
+                    html += `<div class="word-definition"><strong>Significados:</strong><ul>`;
+                    entry.definitions.forEach(def => {
+                        html += `<li>${def}</li>`;
+                    });
+                    html += `</ul></div>`;
+                }
+
+                if (entry.examples && entry.examples.length > 0) {
+                    html += `<div class="word-examples"><strong>Exemplos:</strong>`;
+                    entry.examples.forEach(ex => {
+                        html += `<div class="word-example">${ex}</div>`;
+                    });
+                    html += `</div>`;
+                }
+
+                if (entry.synonyms && entry.synonyms.length > 0) {
+                    html += `<div class="word-synonyms"><strong>Sinônimos:</strong> `;
+                    entry.synonyms.forEach(syn => {
+                        html += `<span class="synonym-tag" onclick="searchDictionary('${syn}')">${syn}</span>`;
+                    });
+                    html += `</div>`;
+                }
+
+                if (entry.grammar) {
+                    html += `<div class="word-grammar"><strong>Informações gramaticais:</strong><ul>`;
+                    Object.entries(entry.grammar).forEach(([key, value]) => {
+                        html += `<li>${key}: ${value}</li>`;
+                    });
+                    html += `</ul></div>`;
+                }
+
+                html += `</div>`;
+                return html;
+            }
+
+            getRandomWord(language = 'pt') {
+                const words = Object.keys(dictionaryDatabase[language] || {});
+                if (words.length === 0) return null;
+        
+                const randomWord = words[Math.floor(Math.random() * words.length)];
+                return dictionaryDatabase[language][randomWord];
+            }
+        }
+
+        // Initialize Grammar and Dictionary Systems
+        const grammarAnalyzer = new GrammarAnalyzer();
+        const dictionaryManager = new DictionaryManager();
+
+        function initializeGrammarSystem() {
+            renderGrammarRules();
+            setupGrammarTabs();
+            displaySampleDictionaryEntry();
+        }
+
+        function renderGrammarRules() {
+            const rulesList = document.getElementById('grammarRulesList');
+            if (!rulesList) return;
+    
+            rulesList.innerHTML = '';
+
+            const allRules = [
+                ...grammarRules.portuguese.slice(0, 2),
+                ...grammarRules.changana.slice(0, 2)
+            ];
+
+            allRules.forEach(rule => {
+                const ruleItem = document.createElement('div');
+                ruleItem.className = 'rule-item';
+                ruleItem.innerHTML = `
+                    <div style="font-weight: 600; color: var(--accent);">${rule.title}</div>
+                    <div style="font-size: 0.8rem; margin-top: 4px;">${rule.description.substring(0, 60)}...</div>
+                `;
+                ruleItem.addEventListener('click', () => {
+                    showToast(`Regra: ${rule.title} - ${rule.description}`);
+                });
+                rulesList.appendChild(ruleItem);
+            });
+        }
+
+        function setupGrammarTabs() {
+            const tabs = document.querySelectorAll('.grammar-tab');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.grammar-content').forEach(c => c.classList.remove('active'));
+            
+                    this.classList.add('active');
+                    const tabId = this.getAttribute('data-tab');
+                    document.getElementById(`${tabId}Grammar`).classList.add('active');
+            
+                    const inputText = document.getElementById('inputText').value;
+                    const outputText = document.getElementById('outputText').value;
+            
+                    if (inputText && outputText) {
+                        refreshGrammarAnalysis(inputText, outputText);
+                    }
+                });
+            });
+        }    
+
+        function displaySampleDictionaryEntry() {
+            const sampleEntry = dictionaryManager.getRandomWord('pt');
+            if (sampleEntry) {
+                const resultsDiv = document.getElementById('dictionaryResults');
+                if (resultsDiv) {
+                resultsDiv.innerHTML = dictionaryManager.displayWordEntry(sampleEntry, 'pt');
+                }
+            }
+        }
+
+        function handleDictionarySearch() {
+            const searchTerm = document.getElementById('dictionarySearch').value.trim();
+            if (!searchTerm) {
+                showToast('Digite uma palavra para buscar', 'warning');
+                return;
+            }
+
+            let entry = dictionaryManager.search(searchTerm, 'pt');
+            let language = 'pt';
+    
+            if (!entry) {
+                entry = dictionaryManager.search(searchTerm, 'ch');
+                language = 'ch';
+            }
+
+            const resultsDiv = document.getElementById('dictionaryResults');
+            resultsDiv.innerHTML = dictionaryManager.displayWordEntry(entry, language);
+
+            if (!entry) {
+                showToast('Palavra não encontrada no dicionário', 'warning');
+            } else {
+                showToast(`Resultado encontrado para "${searchTerm}"`);
+            }
+        }
+
+        function searchDictionary(word) {
+            document.getElementById('dictionarySearch').value = word;
+            handleDictionarySearch();
+        }
+
+        function analyzeGrammars(ptText, chText) {
+            const ptAnalysis = grammarAnalyzer.analyzePortuguese(ptText);
+            displayPortugueseAnalysis(ptAnalysis);
+    
+            const chAnalysis = grammarAnalyzer.analyzeChangana(chText);
+            displayChanganaAnalysis(chAnalysis);
+    
+            const comparative = grammarAnalyzer.compareGrammars(ptText, chText);
+            displayComparativeAnalysis(comparative);
+        }
+
+        function displayPortugueseAnalysis(analysis) {
+            const analysisDiv = document.getElementById('portugueseAnalysis');
+            if (!analysisDiv) return;
+    
+            let html = '';
+
+            html += `<div class="grammar-rule">
+                <div class="rule-title">Estatísticas Básicas</div>
+                <div class="rule-desc">${analysis.wordCount} palavras</div>
+            </div>`;
+
+            if (analysis.verbs.length > 0) {
+                html += `<div class="grammar-rule">
+                    <div class="rule-title">Verbos Identificados</div>
+                    <div class="rule-desc">${analysis.verbs.join(', ')}</div>
+                </div>`;
+            }
+
+            if (analysis.nouns.length > 0) {
+                html += `<div class="grammar-rule">
+                    <div class="rule-title">Substantivos Identificados</div>
+                    <div class="rule-desc">${analysis.nouns.join(', ')}</div>
+                </div>`;
+            }
+
+            html += `<div class="grammar-rule">
+                <div class="rule-title">Estrutura da Frase</div>
+                <div class="rule-desc">${analysis.structure}</div>
+            </div>`;
+
+            if (analysis.suggestions.length > 0) {
+                html += `<div class="grammar-rule">
+                    <div class="rule-title">Sugestões</div>
+                    <div class="rule-desc">
+                        <ul>
+                            ${analysis.suggestions.map(s => `<li>${s}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>`;
+            }
+
+            analysisDiv.innerHTML = html;
+        }
+
+        function displayChanganaAnalysis(analysis) {
+            const analysisDiv = document.getElementById('changanaAnalysis');
+            if (!analysisDiv) return;
+    
+            let html = '';
+
+            html += `<div class="grammar-rule">
+                <div class="rule-title">Estatísticas da Tradução</div>
+                <div class="rule-desc">${analysis.wordCount} palavras</div>
+            </div>`;
+
+            if (analysis.nounClasses.length > 0) {
+            html += `<div class="grammar-rule">
+                    <div class="rule-title">Classes de Substantivos Detectadas</div>
+                    <div class="rule-desc">${analysis.nounClasses.join(', ')}</div>
+                </div>`;
+            }
+
+            html += `<div class="grammar-rule">
+                <div class="rule-title">Estrutura Gramatical</div>
+                <div class="rule-desc">${analysis.structure}</div>
+            </div>`;
+
+            if (analysis.culturalNotes.length > 0) {
+                html += `<div class="grammar-rule">
+                    <div class="rule-title">Notas Culturais</div>
+                    <div class="rule-desc">
+                    <ul>
+                            ${analysis.culturalNotes.map(n => `<li>${n}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>`;
+            }
+
+            analysisDiv.innerHTML = html;
+        }
+
+        function displayComparativeAnalysis(comparative) {
+            const analysisDiv = document.getElementById('comparativeAnalysis');
+            if (!analysisDiv) return;
+    
+            let html = '';
+
+        html += `<div class="grammar-rule">
+            <div class="rule-title">Semelhanças Gramaticais</div>
+            <div class="rule-desc">
+                <ul>
+                    ${comparative.similarities.map(s => `<li>${s}</li>`).join('')}
+                </ul>
+            </div>
+        </div>`;
+
+        html += `<div class="grammar-rule">
+            <div class="rule-title">Diferenças Gramaticais</div>
+            <div class="rule-desc">
+                <ul>
+                    ${comparative.differences.map(d => `<li>${d}</li>`).join('')}
+                </ul>
+            </div>
+        </div>`;
+
+        html += `<div class="grammar-rule">
+            <div class="rule-title">Dicas de Aprendizado</div>
+            <div class="rule-desc">
+                <ul>
+                    ${comparative.learningTips.map(t => `<li>${t}</li>`).join('')}
+                </ul>
+            </div>
+        </div>`;
+
+        analysisDiv.innerHTML = html;
+    }
+
+    function refreshGrammarAnalysis(ptText, chText) {
+        const activeTab = document.querySelector('.grammar-tab.active');
+        if (!activeTab) return;
+    
+        const tabId = activeTab.getAttribute('data-tab');
+    
+        if (tabId === 'portuguese') {
+            const analysis = grammarAnalyzer.analyzePortuguese(ptText);
+            displayPortugueseAnalysis(analysis);
+        } else if (tabId === 'changana') {
+            const analysis = grammarAnalyzer.analyzeChangana(chText);
+            displayChanganaAnalysis(analysis);
+        } else if (tabId === 'comparative') {
+            const analysis = grammarAnalyzer.compareGrammars(ptText, chText);
+            displayComparativeAnalysis(analysis);
+        }
+    }
+
+    function toggleGrammarPanel() {
+        const grammarPanel = document.getElementById('grammarPanel');
+        const dictionaryCard = document.getElementById('dictionaryCard');
+    
+        if (grammarPanel.style.display === 'none') {
+            grammarPanel.style.display = 'block';
+            dictionaryCard.style.display = 'block';
+            showToast('Sistema de gramática e dicionário ativado');
+        } else {
+            grammarPanel.style.display = 'none';
+            dictionaryCard.style.display = 'none';
+        }
+    }
+
+        function setupEventListeners() {
+            console.log('🚀 Configurando event listeners...');
+            const inputText = document.getElementById('inputText');
+            const outputText = document.getElementById('outputText');
+            const translateButton = document.getElementById('translateButton');
+            const swapButton = document.getElementById('swapLanguages');
+            const clearInput = document.getElementById('clearInput');
+            const clearAll = document.getElementById('clearAll');
+            const copyOutput = document.getElementById('copyOutput');
+            const saveTranslation = document.getElementById('saveTranslation');
+            const suggestCorrection = document.getElementById('suggestCorrection');
+            const micInput = document.getElementById('micInput');
+            const pasteText = document.getElementById('pasteText');
+            const speakOutput = document.getElementById('speakOutput');
+            const exportData = document.getElementById('exportData');
+            const importData = document.getElementById('importData');
+            const premiumBtn = document.getElementById('premiumBtn');
+            const contributeBtn = document.getElementById('contributeBtn');
+            const debugBtn = document.getElementById('debugBtn');
+            const fileInput = document.getElementById('fileInput');
+
+            // Character count
+            inputText.addEventListener('input', updateCharCount);
+
+            // Translation
+            translateButton.addEventListener('click', handleTranslation);
+
+            // Auto-translate if enabled
+            document.getElementById('autoTranslate').addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    inputText.addEventListener('input', debounce(handleTranslation, 500));
+                    showToast('Tradução automática ativada', 'success');
+                } else {
+                    inputText.removeEventListener('input', debounce(handleTranslation, 500));
+                    showToast('Tradução automática desativada', 'success');
+                }
+            });
+
+            // Keyboard shortcut: Ctrl+Enter to translate
+            inputText.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+                    handleTranslation();
+                }
+            });
+
+            // Swap languages
+            swapButton.addEventListener('click', () => {
+                const temp = languageManager.currentSource;
+                languageManager.setSourceLanguage(languageManager.currentTarget);
+                languageManager.setTargetLanguage(temp);
+                
+                // Swap text
+                const inputVal = inputText.value;
+                inputText.value = outputText.value;
+                outputText.value = inputVal;
+                updateCharCount();
+            });
+
+            // Clear functions
+            clearInput.addEventListener('click', () => {
+                inputText.value = '';
+                updateCharCount();
+                showToast('Campo de entrada limpo', 'success');
+            });
+
+            clearAll.addEventListener('click', () => {
+                inputText.value = '';
+                outputText.value = '';
+                updateCharCount();
+                showToast('Todos os campos limpos', 'success');
+            });
+
+            // Copy output
+            copyOutput.addEventListener('click', () => {
+                if (!outputText.value.trim()) {
+                    showToast('Nada para copiar', 'warning');
+                    return;
+                }
+
+                navigator.clipboard.writeText(outputText.value)
+                    .then(() => {
+                        showToast('Tradução copiada para a área de transferência', 'success');
+                    })
+                    .catch(err => {
+                        console.error('Erro ao copiar texto: ', err);
+                        showToast('Erro ao copiar texto', 'error');
+                    });
+            });
+
+            // Save to favorites
+            saveTranslation.addEventListener('click', () => {
+                if (!inputText.value.trim() || !outputText.value.trim()) {
+                    showToast('Nada para salvar como favorito', 'warning');
+                    return;
+                }
+
+                const direction = `${languageManager.currentSource}-${languageManager.currentTarget}`;
+                favoritesManager.addFavorite(inputText.value, outputText.value, direction);
+            });
+
+            // Suggest correction
+            suggestCorrection.addEventListener('click', () => {
+                if (!inputText.value.trim() || !outputText.value.trim()) {
+                    showToast('Nada para sugerir correção', 'warning');
+                    return;
+                }
+
+                const direction = `${languageManager.currentSource}-${languageManager.currentTarget}`;
+                community.suggestTranslation(inputText.value, outputText.value, direction);
+            });
+
+            // Voice input (simulated)
+            micInput.addEventListener('click', () => {
+                showToast('Funcionalidade de reconhecimento de voz ativada', 'success');
+                // In a real implementation, integrate with Web Speech API
+            });
+
+            // Paste text
+            pasteText.addEventListener('click', async () => {
+                try {
+                    const text = await navigator.clipboard.readText();
+                    inputText.value = text;
+                    updateCharCount();
+                    showToast('Texto colado da área de transferência', 'success');
+                    
+                    // Auto-translate if enabled
+                    if (document.getElementById('autoTranslate').checked) {
+                        handleTranslation();
+                    }
+                } catch (err) {
+                    console.error('Erro ao colar texto: ', err);
+                    showToast('Erro ao colar texto', 'error');
+                }
+            });
+
+            // Text-to-speech (simulated)
+            speakOutput.addEventListener('click', () => {
+                if (!outputText.value.trim()) {
+                    showToast('Nada para reproduzir', 'warning');
+                    return;
+                }
+
+                showToast('Reproduzindo tradução em voz alta', 'success');
+                // In a real implementation, integrate with Web Speech API
+            });
+
+            // Export data
+            exportData.addEventListener('click', () => {
+                dataManager.exportData('json');
+            });
+
+            // Import data
+            importData.addEventListener('click', () => {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files.length > 0) {
+                    dataManager.importData(e.target.files[0]);
+                }
+            });
+
+            // Premium activation
+            premiumBtn.addEventListener('click', () => {
+                if (!premiumManager.isPremium) {
+                    premiumManager.activatePremium();
+                }
+            });
+
+            // Contribute
+            contributeBtn.addEventListener('click', () => {
+                if (!inputText.value.trim() || !outputText.value.trim()) {
+                    showToast('Digite e traduza um texto primeiro', 'warning');
+                    return;
+                }
+
+                const direction = `${languageManager.currentSource}-${languageManager.currentTarget}`;
+                community.suggestTranslation(inputText.value, outputText.value, direction);
+            });
+
+            // Debug mode
+            debugBtn.addEventListener('click', () => {
+                console.log('=== LINGUATRANS DEBUG INFO ===');
+                console.log('Language Manager:', languageManager);
+                console.log('Translation Engine:', translationEngine);
+                console.log('Analytics:', analytics);
+                console.log('History:', historyManager.getHistory());
+                console.log('Favorites:', favoritesManager.getFavorites());
+                console.log('Premium Status:', premiumManager.isPremium);
+                console.log('================================');
+                showToast('Informações de debug enviadas para o console', 'success');
+            });
+
+            // Font size controls
+            document.getElementById('fontDecrease').addEventListener('click', () => {
+                const root = document.documentElement;
+                const currentSize = parseFloat(getComputedStyle(root).fontSize);
+                root.style.fontSize = `${Math.max(12, currentSize - 2)}px`;
+            });
+
+            document.getElementById('fontReset').addEventListener('click', () => {
+                document.documentElement.style.fontSize = '16px';
+            });
+
+            document.getElementById('fontIncrease').addEventListener('click', () => {
+                const root = document.documentElement;
+                const currentSize = parseFloat(getComputedStyle(root).fontSize);
+                root.style.fontSize = `${Math.min(24, currentSize + 2)}px`;
+            });
+        }
+
+        function handleTranslation() {
+            const text = document.getElementById('inputText').value.trim();
+            
+            if (!text) {
+                showToast('Por favor, digite algum texto para traduzir', 'warning');
+                return;
+            }
+
+            if (text.length > 5000) {
+                showToast('Texto muito longo. Máximo de 5000 caracteres.', 'warning');
+                return;
+            }
+
+
+             // Efeito visual de carregamento
+            const translateButton = document.getElementById('translateButton');
+            translateButton.innerHTML = '⏳ Traduzindo...';
+            translateButton.disabled = true;
+
+            // Add visual effect
+            document.getElementById('translateButton').classList.add('translating');
+
+            // Simulate processing (in real app, this would be actual translation)
+            setTimeout(() => {
+                const translated = translationEngine.translate(
+                    text, 
+                    languageManager.currentSource, 
+                    languageManager.currentTarget
+                );
+                
+                document.getElementById('outputText').value = translated;
+                updateCharCount();
+                
+                // Record in history
+                const direction = `${languageManager.currentSource}-${languageManager.currentTarget}`;
+                historyManager.addToHistory(text, translated, direction);
+                analytics.recordTranslation(text, translated);
+                
+                // Restaurar botão
+                translateButton.innerHTML = '🌐 Traduzir';
+                translateButton.disabled = false;
+                translateButton.classList.remove('translating');
+                
+                
+                showToast('Tradução concluída com sucesso!', 'success');
+            }, 800);
+        }
+    </script>
+</body>
+</html>
